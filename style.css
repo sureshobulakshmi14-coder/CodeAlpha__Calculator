@@ -1,0 +1,259 @@
+/* ========== GLOBAL RESET & BASE ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 20% 30%, #1e1b4b, #0f0c29);
+  background-attachment: fixed;
+  font-family: 'Inter', sans-serif;
+  padding: 1rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* subtle animated gradient overlay for depth */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.25), transparent 60%),
+              radial-gradient(circle at 30% 80%, rgba(59, 130, 246, 0.2), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ========== CALCULATOR CONTAINER – GLASSMORPHISM ========== */
+.calculator {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  padding: 1.8rem 1.5rem 1.8rem;
+  border-radius: 2.5rem;
+  background: rgba(20, 18, 40, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.6),
+              0 0 0 1px rgba(139, 92, 246, 0.15) inset;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.calculator:hover {
+  box-shadow: 0 30px 55px -10px rgba(0, 0, 0, 0.7),
+              0 0 0 1px rgba(139, 92, 246, 0.3) inset;
+}
+
+/* ========== DISPLAY AREA ========== */
+.display-container {
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 1.8rem;
+  padding: 1.2rem 1.2rem 0.8rem;
+  margin-bottom: 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.5);
+  word-break: break-word;
+}
+
+.expression {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: right;
+  min-height: 1.8rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+
+.result {
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: white;
+  text-align: right;
+  min-height: 3.5rem;
+  line-height: 1.1;
+  margin-top: 0.2rem;
+  text-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+  transition: text-shadow 0.2s;
+}
+
+/* ========== BUTTONS GRID ========== */
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+}
+
+/* ========== BUTTON BASE STYLES ========== */
+.btn {
+  border: none;
+  outline: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  padding: 0.9rem 0.2rem;
+  border-radius: 1.8rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: white;
+  cursor: pointer;
+  transition: all 0.15s cubic-bezier(0.2, 0.9, 0.4, 1);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.5px;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hover effect – subtle lift and glow */
+.btn:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 18px -6px rgba(0, 0, 0, 0.4), 0 0 10px rgba(139, 92, 246, 0.3);
+}
+
+/* Active / click animation */
+.btn:active {
+  transform: translateY(2px) scale(0.97);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  transition-duration: 0.05s;
+}
+
+/* ========== SPECIAL BUTTON COLORS ========== */
+/* Number buttons – slightly brighter */
+.btn.number {
+  background: rgba(255, 255, 255, 0.07);
+  font-weight: 500;
+}
+
+.btn.number:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Operator buttons – purple glow */
+.btn.operator {
+  background: rgba(139, 92, 246, 0.2);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  color: #e0d6ff;
+  font-size: 1.7rem;
+  font-weight: 500;
+}
+
+.btn.operator:hover {
+  background: rgba(139, 92, 246, 0.35);
+  border-color: rgba(139, 92, 246, 0.8);
+  box-shadow: 0 0 16px rgba(139, 92, 246, 0.5);
+  color: white;
+}
+
+/* Function buttons (AC, DEL, %, +/-) – subtle blue tint */
+.btn.function {
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  color: #b8d0ff;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.btn.function:hover {
+  background: rgba(59, 130, 246, 0.25);
+  border-color: rgba(59, 130, 246, 0.6);
+  box-shadow: 0 0 14px rgba(59, 130, 246, 0.3);
+  color: white;
+}
+
+/* Equal button – gradient purple/blue */
+.btn.equal {
+  background: linear-gradient(145deg, #7c3aed, #3b82f6);
+  border: none;
+  box-shadow: 0 8px 18px -4px rgba(124, 58, 237, 0.5);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+.btn.equal:hover {
+  background: linear-gradient(145deg, #8b5cf6, #60a5fa);
+  box-shadow: 0 12px 22px -4px rgba(124, 58, 237, 0.7);
+  transform: translateY(-2px);
+}
+
+.btn.equal:active {
+  transform: translateY(2px) scale(0.97);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.8);
+}
+
+/* ========== RESPONSIVE ADJUSTMENTS ========== */
+@media (max-width: 480px) {
+  .calculator {
+    padding: 1.2rem 1rem 1.5rem;
+    border-radius: 2rem;
+  }
+
+  .buttons-grid {
+    gap: 0.7rem;
+  }
+
+  .btn {
+    font-size: 1.2rem;
+    padding: 0.8rem 0.1rem;
+    border-radius: 1.5rem;
+  }
+
+  .btn.operator {
+    font-size: 1.5rem;
+  }
+
+  .btn.function {
+    font-size: 1rem;
+  }
+
+  .btn.equal {
+    font-size: 1.6rem;
+  }
+
+  .result {
+    font-size: 2.4rem;
+  }
+
+  .expression {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .btn {
+    font-size: 1rem;
+    padding: 0.6rem 0;
+    border-radius: 1.2rem;
+  }
+
+  .btn.operator {
+    font-size: 1.3rem;
+  }
+
+  .btn.function {
+    font-size: 0.9rem;
+  }
+
+  .btn.equal {
+    font-size: 1.4rem;
+  }
+
+  .result {
+    font-size: 2rem;
+  }
+}
